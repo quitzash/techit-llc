@@ -1,0 +1,113 @@
+---
+import { en, ar } from '../i18n.js';
+import site from '../site.js';
+import '../styles/site.css';
+import Sculpture from './Sculpture.astro';
+import BrandScene from './BrandScene.astro';
+const { lang = 'en' } = Astro.props;
+const arabic = lang === 'ar';
+const dict = arabic ? ar : en;
+const t = (key) => dict[key] || key;
+const copy = (english, arabicText) => arabic ? arabicText : english;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const platforms = [
+  { id: 'wfrlee', mark: 'w.', category: copy('HOSPITALITY', 'الضيافة'), domain: 'wfrlee.com' },
+  { id: 'sab3h', mark: 's.', category: copy('EVERYDAY LIVING', 'الحياة اليومية'), domain: 'sab3h.com' },
+  { id: 'oneegate', mark: '1e', category: copy('ENTERPRISE', 'المؤسسات'), domain: 'oneegate.com' },
+];
+---
+<!doctype html>
+<html lang={lang} dir={arabic ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('meta-title')}</title>
+    <meta name="description" content={t('meta-desc')} />
+    <meta name="theme-color" content="#0c0e11" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site).href} />
+    <link rel="alternate" hreflang="ar" href={new URL('/ar/', Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t('meta-title')} />
+    <meta property="og:description" content={t('meta-desc')} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/img/techit-logo.png', Astro.site).href} />
+    <meta property="og:image:alt" content="Techit LLC" />
+    <meta property="og:locale" content={arabic ? 'ar_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy('Skip to content', 'انتقل إلى المحتوى')}</a>
+    <header class="header">
+      <nav class="container nav" aria-label={copy('Main navigation', 'التنقل الرئيسي')}>
+        <a class="brand" href={arabic ? '/ar/' : '/'} aria-label="Techit LLC">
+          <img src="/img/techit-mark.webp" width="40" height="40" alt="" />
+          <span>techit<span class="brand-llc"> / LLC</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false">{copy('Menu', 'القائمة')} <span aria-hidden="true">☰</span></button>
+        <div class="nav-links" id="nav-links">
+          <a href="#about">{t('nav-about')}</a>
+          <a href="#platforms">{t('nav-platforms')}</a>
+          <a href="#journey">{t('nav-journey')}</a>
+          <a class="language" href={arabic ? '/' : '/ar/'} lang={arabic ? 'en' : 'ar'}>{arabic ? 'English' : 'العربية'}</a>
+          <a class="nav-contact" href="#contact">{copy('Let’s talk', 'لنتحدث')} <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" data-motion-section>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-topline"><p class="eyebrow"><span class="status-dot"></span>{copy('TECHIT / INDEPENDENT AMBITION. COLLECTIVE IMPACT.', 'تيكيت / طموح مستقل. أثر مشترك.')}</p><span class="hero-edition">{copy('DIGITAL HOLDING COMPANY', 'شركة قابضة رقمية')}</span></div>
+          <div class="hero-copy">
+            <h1>{copy('Big ideas.', 'أفكار كبيرة.')}<br /><span>{copy('Real impact.', 'أثر حقيقي.')}</span><br />{copy('Connected.', 'بتكامل أكبر.')}</h1>
+            <p class="hero-description">{copy('We build and back the digital platforms that make everyday life work better. One ecosystem. A shared ambition.', 'نبني وندعم المنصات الرقمية التي تجعل الحياة اليومية أفضل. منظومة واحدة وطموح مشترك.')}</p>
+            <div class="hero-actions"><a class="button primary" href="#platforms">{copy('Explore the ecosystem', 'اكتشف المنظومة')} <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">{copy('Meet Techit', 'تعرّف على تيكيت')} <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="hero-art" data-lighting aria-hidden="true"><div class="sculpture-aura"></div><Sculpture /><span class="art-annotation annotation-top">FORM / 001<br />{copy('MANY PATHS. ONE PURPOSE.', 'مسارات متعددة. هدف واحد.')}</span><span class="art-annotation annotation-bottom">{copy('STRUCTURE / IN MOTION', 'تكوين / في حركة')}<span aria-hidden="true">+</span></span></div>
+          <div class="hero-baseline"><span>{copy('Built for the region. Designed for what’s next.', 'للمنطقة اليوم. وللمستقبل دائماً.')}</span><a href="#platforms">{copy('SCROLL TO DISCOVER', 'مرّر للاكتشاف')} <span aria-hidden="true">↓</span><span>01 — 03</span></div>
+        </div>
+      </section>
+      <div class="platform-strip"><div class="container strip-inner"><span class="eyebrow">{copy('THREE PLATFORMS. ONE SHARED VISION.', 'ثلاث منصات. رؤية واحدة.')}</span>{platforms.map(p => <a class={`strip-${p.id}`} href={`#${p.id}`}><b>{t(`${p.id}-name`)}</b><span>{p.category}</span><span aria-hidden="true">↗</span></a>)}</div></div>
+      <section class="section about container" id="about">
+        <div><p class="eyebrow section-index">01 / {t('about-kicker')}</p><h2>{copy('Different platforms.', 'منصات مختلفة.')}<br /><span>{copy('One shared purpose.', 'هدف واحد مشترك.')}</span></h2></div>
+        <div class="about-copy"><p>{t('about-p1')}</p><p class="muted">{t('about-p2')}</p><div class="stats"><div><strong>03</strong><span>{t('stat-platforms')}</span></div><div><strong>01</strong><span>{copy('Connected ecosystem', 'منظومة متكاملة')}</span></div><div><strong>∞</strong><span>{copy('Possibilities ahead', 'فرص المستقبل')}</span></div></div></div>
+      </section>
+      <section class="portfolio" id="platforms">
+        <div class="container section portfolio-intro">
+          <div class="section-heading"><div><p class="eyebrow section-index">02 / {t('nav-platforms')}</p><h2>{copy('Different worlds.', 'عوالم مختلفة.')}<br /><span>{copy('Built to move yours.', 'تدفع عالمك للأمام.')}</span></h2></div><p>{copy('Small moments. Smarter systems. Discover the platforms moving our world forward.', 'لحظات بسيطة وأنظمة أذكى. اكتشف المنصات التي تدفع عالمنا إلى الأمام.')}</p></div>
+          <nav class="chapter-nav" aria-label={copy('Explore our platforms', 'استكشف منصاتنا')}>
+            {platforms.map((p, i) => <a class={`chapter-link link-${p.id}`} href={`#${p.id}`} data-chapter-link={p.id}><span class="fine-label">0{i + 1} / {p.category}</span><span>{t(`${p.id}-name`)}<span aria-hidden="true">↗</span></span></a>)}
+          </nav>
+        </div>
+        {platforms.map((p, i) => <article class={`brand-chapter chapter-${p.id}`} id={p.id} data-motion-section data-chapter={p.id}>
+          <div class="chapter-pin">
+            <div class="container chapter-topline"><span class="fine-label">0{i + 1} / {p.category}</span><span class="chapter-wordmark">{t(`${p.id}-name`)}</span><span class="fine-label">{copy('TECHIT ECOSYSTEM', 'منظومة تيكيت')}</span></div>
+            <div class="container chapter-layout">
+              <div class="chapter-copy"><span class="chapter-overline">{copy('A TECHIT PLATFORM', 'إحدى منصات تيكيت')}</span><h3>{t(`${p.id}-tagline`)}</h3><p class="chapter-description">{t(`${p.id}-desc`)}</p>
+                <ul class="brand-features">{[1, 2, 3].map(n => <li><span class="feature-index">0{n}</span>{t(`${p.id}-c${n}`)}</li>)}</ul>
+                <a class="button brand-button" href={`https://${p.domain}`} target="_blank" rel="noopener noreferrer">{t(`${p.id}-visit`)} <span aria-hidden="true">↗</span><span class="sr-only">{copy('(opens in a new tab)', '(يفتح في علامة تبويب جديدة)')}</span></a>
+              </div>
+              <BrandScene brand={p.id} arabic={arabic} />
+            </div>
+            <div class="container chapter-bottom"><span>{copy('Independent focus. Shared foundations.', 'تخصص مستقل. أسس مشتركة.')}</span><span class="chapter-progress" aria-hidden="true"><i></i></span><span>0{i + 1} / 03</span></div>
+          </div>
+        </article>)}
+      </section>
+      <section class="section container" id="journey">
+        <div class="section-heading"><div><p class="eyebrow section-index">03 / {t('journey-kicker')}</p><h2>{copy('From a “what if”', 'من «ماذا لو»')}<br /><span>{copy('to what’s next.', 'إلى واقع جديد.')}</span></h2></div><p>{t('journey-desc')}</p></div>
+        <div class="steps">{[1, 2, 3, 4].map(n => <details class="step" open={n === 1}><summary><span class="step-number">0{n}</span><h3>{t(`journey-${n}-kicker`)}</h3><span class="step-toggle" aria-hidden="true">+</span></summary><div><h4>{t(`journey-${n}-title`)}</h4><p>{t(`journey-${n}-body`)}</p></div></details>)}</div>
+      </section>
+      <section class="principles container" id="pillars"><p class="eyebrow section-index">{t('pillars-kicker')}</p><div class="pillar-grid">{[1, 2, 3].map((n) => <div class="pillar"><span class="pillar-icon" aria-hidden="true">{['↗', '⌘', '◇'][n - 1]}</span><h3>{t(`pillars-${n}-title`)}</h3><p>{t(`pillars-${n}-desc`)}</p></div>)}</div></section>
+      <section class="contact section" id="contact"><div class="container contact-grid"><div><p class="eyebrow">{copy('THE NEXT CHAPTER STARTS HERE', 'الفصل القادم يبدأ هنا')}</p><h2>{copy('Let’s build', 'لنبنِ معاً')}<br /><span>{copy('what’s next.', 'ما هو قادم.')}</span></h2><p>{t('contact-desc')}</p><a class="contact-email" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a></div><form action="/api/contact" method="post" id="contact-form" data-success={t('form-toast-success')} data-error={t('form-error')} data-sending={t('form-sending')}>
+        <div class="form-row"><label>{t('form-name')}<input name="name" autocomplete="name" required maxlength="120" placeholder={t('form-name-ph')} /></label><label>{t('form-email')}<input name="email" type="email" autocomplete="email" required maxlength="200" placeholder={t('form-email-ph')} /></label></div>
+        <label>{t('form-message')}<textarea name="message" rows="4" required maxlength="4000" placeholder={t('form-message-ph')}></textarea></label><button class="button primary" type="submit"><span class="submit-label">{t('form-submit')}</span><span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p>
+      </form></div></section>
+    </main>
+    <footer class="container footer"><div class="footer-wordmark" aria-hidden="true">techit<span>↗</span></div><div class="footer-top"><a class="brand" href="#top"><img src="/img/techit-mark.webp" width="40" height="40" alt="" /><span>techit<span class="brand-llc"> / LLC</span></span></a><p>{t('footer-tagline')}</p><a class="text-link" href="#top">{copy('Back to top', 'العودة للأعلى')} ↑</a></div><div class="footer-bottom"><span>{t('footer-rights').replace('{year}', String(new Date().getFullYear()))}</span><span>{copy('Independent ambition. Collective impact.', 'طموح مستقل. أثر مشترك.')}</span></div></footer>
+    <script src="../scripts/site.js"></script>
+    <script src="../scripts/motion.js"></script>
+  </body>
+</html>

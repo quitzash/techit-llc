@@ -1,0 +1,1486 @@
+/* ============================================================
+   Techit LLC ??? core styles
+   Content is visible by default. JavaScript only adds the
+   `html.js` class (opt-in gate) to enable reveal animations.
+   ============================================================ */
+
+/* ---- Global base ---- */
+* { -webkit-tap-highlight-color: transparent; }
+html {
+  background: #0d0f14;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+body {
+  background: #0d0f14;
+  color: #e4e6eb;
+  font-family: 'Space Grotesk', 'Tajawal', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+}
+::selection { background: rgba(140, 145, 157, 0.35); color: #fff; }
+
+/* ---- Arabic typography (RTL document) ---- */
+html[dir="rtl"] body,
+html[dir="rtl"] .font-display {
+  font-family: 'Tajawal', 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .tracking-widest,
+html[dir="rtl"] .tracking-\[0\.25em\],
+html[dir="rtl"] .kicker,
+html[dir="rtl"] .hero-wordmark-label {
+  letter-spacing: 0;
+}
+
+/* ---- Mono label voice ---- */
+.kicker {
+  display: block;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+/* ---- Glassmorphism ---- */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.glass-strong {
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  background: rgba(19, 19, 19, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.glass-card {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  background: rgba(12, 12, 12, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Global polish ---- */
+::selection {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid rgba(124, 196, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ---- Glow utilities (neutral/gray; no brand color theft) ---- */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(140, 145, 157, 0.08), 0 0 80px rgba(140, 145, 157, 0.04);
+}
+.glow-secondary {
+  box-shadow: 0 0 30px rgba(156, 163, 175, 0.08), 0 0 80px rgba(156, 163, 175, 0.03);
+}
+.glow-accent {
+  box-shadow: 0 0 30px rgba(107, 114, 128, 0.08), 0 0 80px rgba(107, 114, 128, 0.03);
+}
+.glow-danger {
+  box-shadow: 0 0 30px rgba(248, 113, 113, 0.12), 0 0 80px rgba(248, 113, 113, 0.04);
+}
+
+/* ---- Text gradient utilities (neutral/generic; keep existing brand gradients for product names) ---- */
+.text-gradient {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #f2f2f2 0%, #9c9c9c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.text-gradient-warm {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #f2f2f2, #9c9c9c);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.text-gradient-secondary {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 45%, #6b7280 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---- Translucent nav (obsidian glass; wins over .glass) ---- */
+#navbar .nav-shell {
+  background: rgba(13, 15, 20, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+#mobile-menu .nav-menu {
+  background: rgba(13, 15, 20, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+/* Opaque fallback where backdrop blur is unsupported (older browsers). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #navbar .nav-shell { background: rgba(13, 15, 20, 0.94); }
+  #mobile-menu .nav-menu { background: rgba(13, 15, 20, 0.97); }
+}
+
+/* ---- Hero ---- */
+#hero { min-height: 100svh; }
+
+/* ---- Radial background glows (obsidian) ---- */
+.glow-hero {
+  background:
+    radial-gradient(600px circle at 18% 18%, rgba(140, 145, 157, 0.08), transparent 60%),
+    radial-gradient(650px circle at 85% 32%, rgba(140, 145, 157, 0.06), transparent 60%),
+    radial-gradient(550px circle at 62% 82%, rgba(140, 145, 157, 0.04), transparent 60%);
+}
+
+/* ---- White CTA buttons ---- */
+.bg-white.cta-glow { color: #0d0f14; }
+
+/* ---- Underline link hover ---- */
+.anchor { position: relative; }
+.anchor::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -3px;
+  height: 1px; width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .anchor:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ---- Arrow bounce on CTA ---- */
+.scroll-cue { animation: floatDown 2.2s ease-in-out infinite; }
+@keyframes floatDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ---- Hero rotating platform wordmark ---- */
+.hero-wordmark-label {
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+}
+.hero-word-rotator {
+  position: relative;
+  margin-top: 1.4rem;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  /* The words are absolutely positioned, so the box itself collapses.
+     Reserve one line-height so the rotating words never overlap the
+     caption below (Arabic descenders included). */
+  min-height: 1.25em;
+}
+.hero-word {
+  position: absolute;
+  inset-inline: 0;
+  text-align: start;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.5em);
+  filter: blur(12px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.8s ease;
+  pointer-events: none;
+}
+.hero-word.is-active {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.hero-word[data-word-color="sab3h"] {
+  background: linear-gradient(120deg, #ffb066, #f97316);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-word[data-word-color="wfrlee"] {
+  background: linear-gradient(120deg, #7cc4ff, #3b82f6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-word[data-word-color="onegate"] {
+  background: linear-gradient(120deg, #a5b8ff, #4f6ef2);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---- Cards (journey / platforms / pillars) ---- */
+.journey-card,
+.pillar-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease,
+              border-color 0.45s ease;
+}
+/* Hover lift only where hovering is real ??? avoids stuck/touch-triggered
+   hover states on phones and tablets. */
+@media (hover: hover) and (pointer: fine) {
+  .journey-card:hover,
+  .pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.45),
+                0 0 60px -30px rgba(140, 145, 157, 0.14);
+    border-color: rgba(255, 255, 255, 0.13);
+  }
+}
+
+.journey-num {
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.09);
+  transition: color 0.45s ease, transform 0.45s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .journey-card:hover .journey-num { color: rgba(255, 255, 255, 0.22); }
+}
+
+/* ---- Pillars: three deliberately different card layouts ----
+   Each pillar shares the same brand tokens (--pillar-rgb, glass surface)
+   but gets its own composition, so the row never reads as three copies of
+   one container:
+     data-variant 1 — accent bar across the TOP, copy bottom-aligned, giant
+                      ghost number parked in the top-right.
+     data-variant 2 — accent bar across the BOTTOM, content centred, icon
+                      presented as a circular emblem.
+     data-variant 3 — accent bar down the END edge, icon + copy laid out as
+                      a horizontal row, compact number badge top-left.
+   Below lg the cards collapse to a single column and keep their own
+   accent placement and alignment. */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  align-items: stretch;
+}
+@media (max-width: 1023px) {
+  .pillars-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pillar-card {
+  --pillar-rgb: 255, 255, 255;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: clamp(21rem, 25vw, 26rem);
+}
+.pillar-card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+}
+.pillar-card-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3rem, 4vw, 3.75rem);
+  height: clamp(3rem, 4vw, 3.75rem);
+  border-radius: 1.15rem;
+  background: rgba(var(--pillar-rgb), 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--pillar-rgb), 0.3);
+  color: rgb(var(--pillar-rgb));
+}
+.pillar-card-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.pillar-card-copy {
+  max-width: 27rem;
+}
+.pillar-card-title {
+  font-family: 'Space Grotesk', 'Tajawal', 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.pillar-card-body {
+  margin-top: 0.85rem;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.5);
+}
+.pillar-card-num {
+  position: absolute;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(var(--pillar-rgb), 0.32);
+  text-shadow: 0 0 48px rgba(var(--pillar-rgb), 0.3);
+  transition: color 0.45s ease;
+  pointer-events: none;
+  user-select: none;
+}
+html[dir="rtl"] .pillar-card-num { letter-spacing: 0; }
+
+/* Shared accent bar (re-shaped per variant below). */
+.pillar-accent-bar {
+  position: absolute;
+  background: rgba(var(--pillar-rgb), 0.9);
+  box-shadow: 0 0 22px rgba(var(--pillar-rgb), 0.45);
+  z-index: 1;
+}
+.pillar-glow {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  z-index: 0;
+}
+
+/* ---- Variant 1: top bar + bottom-aligned copy ---- */
+.pillar-card[data-variant="1"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 150% at 0% 0%, rgba(var(--pillar-rgb), 0.16), transparent 62%);
+  pointer-events: none;
+}
+.pillar-card[data-variant="1"] .pillar-card-inner {
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.pillar-card[data-variant="1"] .pillar-card-num {
+  top: clamp(1.5rem, 3vw, 2.25rem);
+  inset-inline-end: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(3.5rem, 6vw, 5.25rem);
+}
+.pillar-card[data-variant="1"] .pillar-accent-bar {
+  inset-block: 0 auto;
+  inset-inline: 0;
+  width: auto;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(var(--pillar-rgb), 0.95), rgba(var(--pillar-rgb), 0.4), transparent);
+}
+.pillar-card[data-variant="1"] .pillar-glow { display: none; }
+
+/* ---- Variant 2: bottom bar + centred emblem ---- */
+.pillar-card[data-variant="2"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 110% at 50% 45%, rgba(var(--pillar-rgb), 0.17), transparent 66%);
+  pointer-events: none;
+}
+.pillar-card[data-variant="2"] .pillar-card-inner {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.pillar-card[data-variant="2"] .pillar-card-icon {
+  width: clamp(4.25rem, 5vw, 5.25rem);
+  height: clamp(4.25rem, 5vw, 5.25rem);
+  border-radius: 999px;
+  background: rgba(var(--pillar-rgb), 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(var(--pillar-rgb), 0.45),
+              0 0 44px -14px rgba(var(--pillar-rgb), 0.75);
+}
+.pillar-card[data-variant="2"] .pillar-card-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.pillar-card[data-variant="2"] .pillar-card-num {
+  top: clamp(1.5rem, 3vw, 2.25rem);
+  inset-inline-start: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  opacity: 0.75;
+}
+.pillar-card[data-variant="2"] .pillar-accent-bar {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: auto;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(var(--pillar-rgb), 0.4), rgba(var(--pillar-rgb), 0.95));
+}
+.pillar-card[data-variant="2"] .pillar-glow { display: none; }
+
+/* ---- Variant 3: end-edge bar + horizontal icon/copy row ---- */
+.pillar-card[data-variant="3"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 160% at 100% 100%, rgba(var(--pillar-rgb), 0.16), transparent 60%);
+  pointer-events: none;
+}
+.pillar-card[data-variant="3"] .pillar-card-inner {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+.pillar-card[data-variant="3"] .pillar-card-icon {
+  width: clamp(3.75rem, 4.5vw, 4.5rem);
+  height: clamp(3.75rem, 4.5vw, 4.5rem);
+  border-radius: 1.5rem;
+}
+.pillar-card[data-variant="3"] .pillar-card-copy {
+  max-width: 22rem;
+}
+.pillar-card[data-variant="3"] .pillar-card-num {
+  top: clamp(1.25rem, 2.5vw, 1.75rem);
+  inset-inline-start: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(2.25rem, 3.5vw, 3rem);
+  opacity: 0.7;
+}
+.pillar-card[data-variant="3"] .pillar-accent-bar {
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 4px;
+  height: auto;
+  background: linear-gradient(180deg, rgba(var(--pillar-rgb), 0.95), rgba(var(--pillar-rgb), 0.3));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pillar-card:hover {
+    border-color: rgba(var(--pillar-rgb), 0.4);
+    box-shadow: 0 22px 55px -20px rgba(0, 0, 0, 0.5),
+                0 0 80px -28px rgba(var(--pillar-rgb), 0.6);
+  }
+  .pillar-card:hover .pillar-card-num { color: rgba(var(--pillar-rgb), 0.55); }
+  .pillar-card:hover .pillar-accent-bar { box-shadow: 0 0 34px rgba(var(--pillar-rgb), 0.85); }
+}
+
+/* Stack the horizontal row back to a column once the grid goes single. */
+@media (max-width: 1023px) {
+  .pillar-card { min-height: 0; }
+  .pillar-card[data-variant="3"] .pillar-card-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .pillar-card[data-variant="1"] .pillar-card-inner,
+  .pillar-card[data-variant="2"] .pillar-card-inner {
+    justify-content: flex-start;
+  }
+  .pillar-card[data-variant="2"] .pillar-card-inner {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+
+.platform {
+  position: relative;
+  /* Own stacking context so the negative z-index brand glow stays attached
+     to this card (and does not fall behind the page background). */
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)) padding-box,
+    linear-gradient(155deg, rgba(var(--brand-rgb), 0.55), rgba(255, 255, 255, 0.08) 42%, rgba(var(--brand-rgb), 0.30)) border-box;
+  box-shadow: 0 30px 60px -45px rgba(0, 0, 0, 0.7);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .platform:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 80px -45px rgba(0, 0, 0, 0.75);
+  }
+}
+/* In pinned mode the card may be scaled down to fit its slide window. Keep
+   the hover lift out of the way there and compose it with that scale. */
+[data-platform-scroll].is-pinned .platforms-slide .platform {
+  transform: scale(var(--deck-scale, 1));
+  transform-origin: center center;
+  transition: opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-platform-scroll].is-pinned .platforms-slide .platform:hover {
+    transform: scale(var(--deck-scale, 1)) translateY(-4px);
+  }
+}
+
+/* ---- Per-brand accent colors ---- */
+.platform-wfrlee   { --brand-rgb: 77, 166, 255;  }  /* blue   */
+.platform-sab3h   { --brand-rgb: 249, 115, 22;  }  /* orange */
+.platform-oneegate { --brand-rgb: 79, 110, 242;  }  /* blue   */
+
+.platform-tagline {
+  color: rgb(var(--brand-rgb));
+  font-weight: 600;
+  margin-top: 0.45rem;
+  font-size: 0.95rem;
+}
+
+/* ---- Platform card shell ----
+   Each card is a brand header band stacked over a two-column body:
+   ??? a full-bleed header tinted with the platform color (logo/label/name/???);
+   ??? a body made of feature chips + CTA on one side and an "idea" panel +
+     numbered how-it-works timeline on the other.
+   The suffix number (01/02/03) sits at the end of the header. */
+.platform-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem 1.5rem 0 0;
+  background:
+    radial-gradient(140% 170% at 0% 0%, rgba(var(--brand-rgb), 0.22), transparent 58%),
+    linear-gradient(180deg, rgba(var(--brand-rgb), 0.07), rgba(255, 255, 255, 0.02));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.platform-head-text { min-width: 0; }
+.platform-head-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+html[dir="rtl"] .platform-head-meta { letter-spacing: 0; }
+.platform-head-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.platform-domain {
+  color: rgba(var(--brand-rgb), 0.95);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.platform-head h3 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.platform-index {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(var(--brand-rgb), 0.35);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Lockup ??? squarer inside the new header band, still logo-over-monogram */
+.platform-head .platform-lockup {
+  align-self: center;
+  min-width: clamp(3.5rem, 6.5vw, 4.75rem);
+  min-height: clamp(3.5rem, 6.5vw, 4.75rem);
+  width: clamp(3.5rem, 6.5vw, 4.75rem);
+  height: clamp(3.5rem, 6.5vw, 4.75rem);
+}
+.platform-lockup {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 4.25rem;
+  min-height: 4.5rem;
+  width: clamp(4.25rem, 7vw, 5.5rem);
+  height: clamp(4.5rem, 9vw, 5.75rem);
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  border-radius: 1.125rem;
+  background: radial-gradient(circle at 50% 28%, rgba(var(--brand-rgb), 0.14), rgba(var(--brand-rgb), 0.03) 72%);
+  border: 1px solid rgba(var(--brand-rgb), 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.platform-monogram {
+  grid-area: 1 / 1;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgb(var(--brand-rgb));
+}
+.platform-logo {
+  grid-area: 1 / 1;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.platform-logo--missing { opacity: 0; }
+.platform-logo {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .platform:hover .platform-logo {
+    transform: scale(1.04);
+    filter: drop-shadow(0 6px 18px rgba(var(--brand-rgb), 0.35));
+  }
+}
+
+/* ---- Card body ---- */
+.platform-head { flex: 0 0 auto; }
+.platforms-body {
+  flex: 1 1 auto;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+}
+.platform-grid {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .platform-grid { grid-template-columns: 1.05fr 0.95fr; }
+}
+
+.platform-desc { margin-top: 0; max-width: 46ch; }
+
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+.platform-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.platform-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.platform-chip svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: rgb(var(--brand-rgb));
+}
+@media (hover: hover) and (pointer: fine) {
+  .platform:hover .platform-chip {
+    border-color: rgba(var(--brand-rgb), 0.32);
+    background: rgba(var(--brand-rgb), 0.05);
+  }
+}
+
+.platform-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.platform-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(var(--brand-rgb), 0.95), rgba(var(--brand-rgb), 0.62));
+  box-shadow: 0 12px 32px -14px rgba(var(--brand-rgb), 0.65);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.platform-cta svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .platform-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 18px 40px -14px rgba(var(--brand-rgb), 0.8);
+  }
+  .platform-cta:hover svg { transform: translate(2px, -2px); }
+}
+.platform-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.85rem;
+  background: rgba(var(--brand-rgb), 0.1);
+  border: 1px solid rgba(var(--brand-rgb), 0.25);
+  color: rgb(var(--brand-rgb));
+}
+.platform-icon-chip svg { width: 1.1rem; height: 1.1rem; }
+
+/* ---- "The idea" panel + how-it-works timeline ---- */
+.platforms-box {
+  position: relative;
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.15rem;
+  background: linear-gradient(160deg, rgba(var(--brand-rgb), 0.12), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(var(--brand-rgb), 0.22);
+}
+.platform-box-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--brand-rgb));
+}
+html[dir="rtl"] .platform-box-label { letter-spacing: 0; }
+.platform-box-label svg { width: 0.95rem; height: 0.95rem; }
+.platforms-box p {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.platform-steps-label {
+  display: block;
+  margin-top: 1.25rem;
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+html[dir="rtl"] .platform-steps-label { letter-spacing: 0; }
+.platform-steps {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.platform-steps li {
+  position: relative;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+.platform-steps li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(0.95rem - 0.5px);
+  top: 1.95rem;
+  bottom: -0.9rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(var(--brand-rgb), 0.5), rgba(255, 255, 255, 0.05));
+}
+.platform-steps li:last-child::before { display: none; }
+.platform-step-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgb(var(--brand-rgb));
+  background: rgba(var(--brand-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-rgb), 0.3);
+}
+.platform-steps li p {
+  padding-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Ambiguous ambient glow in the brand color, reaching out past every edge
+   of the card (all four sides). The card creates its own stacking context
+   (will-change on .platform), so a negative z-index sits behind the card
+   body yet above the page. Deliberately vivid, not translucent: we keep a
+   strong saturated core and a defined ring right at the border so it reads
+   as a glow washing over the card edges rather than a faint wash. */
+
+/* Brand glow, vivid (not translucent) and reaching past every edge of the
+   card. Hidden until the card scrolls into view (.is-inview), then pulses. */
+.platform-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 134%;
+  height: 134%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--brand-rgb), 0.55),
+    rgba(var(--brand-rgb), 0.24) 42%,
+    rgba(var(--brand-rgb), 0.10) 64%,
+    transparent 80%
+  );
+  filter: blur(32px);
+  -webkit-filter: blur(32px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.platform.is-inview .platform-glow {
+  opacity: 1;
+  animation: platform-glow-pulse 3.2s ease-in-out infinite;
+}
+@keyframes platform-glow-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.85; }
+  50%      { transform: translate(-50%, -50%) scale(1.12); opacity: 1;    }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platform.is-inview .platform-glow {
+    animation: none;
+    opacity: 0.9;
+  }
+}
+
+/* A tight, bright halo right on the card silhouette so the glow plainly
+   hugs all four sides instead of looking washed out or see-through. */
+.platform-halo {
+  position: absolute;
+  inset: -6%;
+  border-radius: 2rem;
+  box-shadow: 0 0 0 1.5px rgba(var(--brand-rgb), 0.12),
+              inset 0 0 40px rgba(var(--brand-rgb), 0.10),
+              0 0 70px 14px rgba(var(--brand-rgb), 0.18);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---- Platforms: pinned scroll scroller ---- */
+/* SkillLoop-style "one loop, three moves" treatment. Default (no JS, or
+   reduced motion): the cards are a plain, fully-visible vertical stack that
+   tilts in gently on scroll. When JS pins the section, it becomes a sticky
+   full-screen stage on a tall track: each card holds, then steps out, with a
+   progress bar and step counter. All content stays readable in both modes. */
+.platforms-stage { position: relative; }
+
+/* ---- Fallback stack (un-pinned) ---- */
+  .platforms-track {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 4vw, 3rem);
+  }
+.platforms-track .platform {
+  transform-style: preserve-3d;
+  transform-origin: 50% 20%;
+  /* Hidden only when JS is available to reveal it again ??? without JS the
+     cards are simply visible in the plain stack. */
+}
+html.js .platforms-track .platform {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(16deg) translateY(3rem) scale(0.96);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .platforms-track .platform.is-inview {
+  opacity: 1;
+  transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .platforms-track .platform {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Chrome + ambient decoration: the plain stack ignores the chrome. */
+.platforms-chrome { display: none; }
+.platforms-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.platforms-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+}
+.platforms-orb-l {
+  left: -4rem;
+  top: 16%;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+.platforms-orb-r {
+  right: -4rem;
+  bottom: 14%;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(255, 255, 255, 0.025);
+}
+.platforms-orb-t {
+  right: 22%;
+  top: 30%;
+  width: 9rem;
+  height: 9rem;
+  background: rgba(255, 215, 102, 0.06);
+}
+.platforms-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+.platforms-ring-solid {
+  width: clamp(20rem, 50vmin, 26rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.platforms-ring-dashed {
+  width: clamp(25rem, 62vmin, 34rem);
+  aspect-ratio: 1;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  animation: platRingSpin 26s linear infinite;
+}
+@keyframes platRingSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---- Pinned stage (JS adds .is-pinned to the section) ---- */
+[data-platform-scroll].is-pinned .platforms-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+[data-platform-scroll].is-pinned .platforms-head {
+  position: relative;
+  z-index: 5;
+}
+[data-platform-scroll].is-pinned .platforms-chrome {
+  display: block;
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.platforms-progress {
+  height: 2px;
+  background: linear-gradient(90deg, #4da6ff, #4f6ef2, #f97316);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+html[dir="rtl"] .platforms-progress { transform-origin: 100% 50%; }
+.platforms-badge {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: rgba(255, 255, 255, 0.35);
+  will-change: transform;
+}
+.platforms-counter {
+  position: absolute;
+  top: 1.1rem;
+  inset-inline-end: clamp(1rem, 4vw, 3rem);
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+.platforms-counter-num { color: #fff; font-size: 1.05rem; }
+
+[data-platform-scroll].is-pinned .platforms-track {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--head-h, 0);
+  bottom: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  will-change: transform;
+}
+[data-platform-scroll].is-pinned .platforms-slide {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  /* Vertical breathing room scales with viewport height, not width, so short
+     laptop screens keep more of the card instead of losing it to padding. */
+  padding: clamp(0.75rem, 2.4vh, 2.5rem) clamp(1rem, 4vw, 2.5rem);
+}
+[data-platform-scroll].is-pinned .platforms-slide .platform {
+  max-width: 64rem;
+  width: 100%;
+  opacity: 0; /* painted per frame by JS: fades in/out with scroll distance */
+}
+[data-platform-scroll].is-pinned .platforms-slide.is-current .platform-glow {
+  opacity: 1;
+  animation: platform-glow-pulse 3.2s ease-in-out infinite;
+}
+
+/* Inside the pinned stage the deck is tightened so each card fits its slide
+   window at natural height ??? never internally scrollable. A scrollable card
+   would swallow the mouse wheel and leave the section stuck on its first
+   slide. (Short viewports, where the deck cannot reliably fit, are handled
+   in JS by falling back to the plain stack instead of pinning.) */
+[data-platform-scroll].is-pinned .platforms-head .max-w-7xl {
+  padding-top: clamp(1.75rem, 5vh, 4rem);
+}
+[data-platform-scroll].is-pinned .platforms-body {
+  padding: clamp(1rem, 2.6vh, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+}
+[data-platform-scroll].is-pinned .platform-grid {
+  gap: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+[data-platform-scroll].is-pinned .platform-head {
+  padding: clamp(0.9rem, 2.2vh, 1.4rem) clamp(1.25rem, 3vw, 2rem);
+}
+[data-platform-scroll].is-pinned .platform-head h3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+[data-platform-scroll].is-pinned .platforms-box {
+  padding: 1.25rem;
+}
+[data-platform-scroll].is-pinned .platform-tagline { margin-top: 0.3rem; }
+
+/* Short laptop viewports (e.g. 1280x720 / 1366x768 with browser chrome):
+   trim the card's internal rhythm so it comfortably fits the slide window
+   even before the JS fit-scale is applied. */
+@media (max-height: 820px) {
+  [data-platform-scroll].is-pinned .platform-head {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
+  [data-platform-scroll].is-pinned .platform-head h3 {
+    font-size: 1.35rem;
+    line-height: 1.75rem;
+  }
+  [data-platform-scroll].is-pinned .platform-chips { margin-top: 0.75rem; }
+  [data-platform-scroll].is-pinned .platform-actions { margin-top: 0.85rem; }
+  [data-platform-scroll].is-pinned .platform-steps-label { margin-top: 0.85rem; }
+  [data-platform-scroll].is-pinned .platform-steps { gap: 0.65rem; margin-top: 0.65rem; }
+  [data-platform-scroll].is-pinned .platform-steps li p,
+  [data-platform-scroll].is-pinned .platforms-box p { line-height: 1.45; }
+  [data-platform-scroll].is-pinned .platforms-box { padding: 1rem; }
+}
+@media (max-height: 700px) {
+  [data-platform-scroll].is-pinned .platforms-head .max-w-7xl { padding-top: 1.25rem; }
+  [data-platform-scroll].is-pinned .platform-head .platform-lockup {
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    min-height: 3rem;
+  }
+  [data-platform-scroll].is-pinned .platform-index { font-size: 1.75rem; }
+}
+
+/* ---- CTA button hover glow ---- */
+.cta-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cta-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(13, 15, 20, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cta-glow:hover::after { opacity: 1; }
+  .cta-glow:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 40px -10px rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ---- Contact card / form fields ---- */
+#contact-form {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#12151b, #12151b) padding-box,
+    linear-gradient(115deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1)) border-box;
+}
+.field {
+  display: block;
+  width: 100%;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.field::placeholder { color: rgba(255, 255, 255, 0.28); }
+.field:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+/* ---- Floating orb animation ---- */
+.float-orb {
+  animation: floatOrb 7s ease-in-out infinite;
+  will-change: transform;
+}
+.float-orb-delay { animation-delay: -2.5s; }
+.float-orb-slow { animation-duration: 9s; }
+.float-orb-soft { animation-duration: 5.5s; }
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(15px, -20px) scale(1.05); }
+  50% { transform: translate(-12px, -32px) scale(0.95); }
+  75% { transform: translate(20px, -15px) scale(1.03); }
+}
+
+/* ---- Pulse/glow/float/shimmer animations ---- */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+.animate-float {
+  animation: floatAnim 3s ease-in-out infinite;
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(140, 145, 157, 0.06); }
+  50% { box-shadow: 0 0 30px rgba(140, 145, 157, 0.1), 0 0 60px rgba(140, 145, 157, 0.04); }
+}
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---- Scan-line sweep ----
+   A slow light pass travelling top-to-bottom across a card, echoing the
+   "live monitoring" feel of the reference dashboard. Kept very faint and
+   purely decorative (pointer-events: none). */
+.scan-overlay { position: relative; overflow: hidden; }
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  transform: translateY(-100%);
+  animation: scanLine 5.5s linear infinite;
+}
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ---- Stat tiles (dashboard-style micro metrics) ---- */
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat-tile:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  }
+}
+.stat-tile-value {
+  font-family: 'Space Grotesk', 'Tajawal', 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-tile-label {
+  font-family: 'JetBrains Mono', 'Tajawal', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+html[dir="rtl"] .stat-tile-label { letter-spacing: 0; }
+
+/* ---- Noise texture overlay ---- */
+.noise-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.016;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Subtle grid background ---- */
+.grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ---- Shimmer utility (hero / contact headings) ---- */
+.shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---- Glow pulse utility ---- */
+.glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--glow-color, rgba(255, 255, 255, 0.04)); }
+  50% { box-shadow: 0 0 25px var(--glow-color, rgba(255, 255, 255, 0.08)), 0 0 60px var(--glow-color, rgba(255, 255, 255, 0.03)); }
+}
+
+/* ---- Full-page scroll progress bar ---- */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #6b7280, #9ca3af, #6b7280);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ---- Form result toast ---- */
+#form-toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 1.5rem;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+#form-toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.toast-success {
+  background: linear-gradient(#10201a, #0d1a15) padding-box,
+              linear-gradient(115deg, rgba(74, 222, 128, 0.55), rgba(74, 222, 128, 0.15)) border-box;
+  border: 1px solid transparent;
+}
+.toast-error {
+  background: linear-gradient(#221515, #1c1111) padding-box,
+              linear-gradient(115deg, rgba(248, 113, 113, 0.55), rgba(248, 113, 113, 0.15)) border-box;
+  border: 1px solid transparent;
+}
+
+/* ============================================================
+   Reveal-on-scroll (progressive enhancement)
+   ??? `html.js` is added synchronously in <head>. Without it,
+     data-reveal elements are fully visible ??? nothing is hidden.
+   ??? When JS is on, elements animate in once via .is-in.
+   ============================================================ */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* ============================================================
+   Scroll-scrubbed text reveal (progressive enhancement)
+   ??? JS splits the text into .scrub-word spans and drives
+     opacity / translateY / blur from each leaf's scroll progress,
+     so the further down you scroll the more has resolved.
+   ??? Hidden only under `html.js` (added synchronously in <head>), so
+     without JS the text is simply present and readable.
+   ??? `transition: none` is deliberate: every value is set per-frame
+     from the scroll position, so a transition would only lag behind.
+   ??? The rotator words (.hero-word) are filled with a gradient and
+     keep their own .is-active opacity; JS scrubs them atomically
+     rather than wrapping their text, so the clip isn't broken.
+   ============================================================ */
+html.js [data-scrub] .scrub-word {
+  opacity: 0;
+  transform: translateY(0.42em);
+  filter: blur(7px);
+  transition: none;
+  will-change: opacity, transform, filter;
+}
+.scrub-word {
+  display: inline-block;
+}
+
+/* ============================================================
+   Lightweight motion (touch / coarse pointer devices)
+   Stops the endlessly-running decorative animations and releases
+   GPU layer hints that are expensive on mobile GPUs. Content and
+   reveal fades still work ??? only the constant motion is dropped.
+   ============================================================ */
+@media (hover: none), (pointer: coarse) {
+  .float-orb, .float-orb-delay, .float-orb-slow, .float-orb-soft { animation: none; will-change: auto; }
+  .platform.is-inview .platform-glow { animation: none; }
+  .platforms-ring-dashed { animation: none; }
+  .shimmer { animation: none; background-position: 0 0; }
+  .animate-pulse-glow, .animate-glow-pulse, .animate-float, .animate-shimmer { animation: none; }
+  .platform-badge::before { animation: none; }
+  .scan-overlay::after { animation: none; opacity: 0; }
+  .platforms-badge,
+  .platforms-track,
+  .platform,
+  .journey-card,
+  .pillar-card { will-change: auto; }
+}
+
+/* ---- Reduced motion overrides ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html.js [data-scrub] .scrub-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .scroll-cue,
+  .float-orb, .float-orb-delay, .float-orb-slow, .float-orb-soft,
+  .cta-glow, .journey-card, .pillar-card, .platform,
+  .platform:hover .platform-logo,
+  .glow-pulse, .shimmer, .hero-word,
+  .platforms-progress, .platforms-counter,
+  .animate-pulse-glow, .animate-glow-pulse, .animate-float, .animate-shimmer,
+  .platform-badge::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    background-position: 0 0 !important;
+  }
+  .noise-bg::before {
+    opacity: 0.01 !important;
+  }
+  .scan-overlay::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .glass-card {
+    transition: none !important;
+  }
+  .stat-tile {
+    transition: none !important;
+  }
+  .platforms-ring {
+    animation: none !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  #scroll-progress { display: none; }
+}

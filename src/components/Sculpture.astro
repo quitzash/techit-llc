@@ -1,0 +1,11 @@
+---
+import { ribbonFaces } from '../lib/sculpture.mjs';
+const { variant = 'copper', class: className = '' } = Astro.props;
+const faces = ribbonFaces(0, 0, 0, variant);
+---
+<div class={`sculpture ${className}`} data-sculpture={variant} aria-hidden="true">
+  <svg class="sculpture-fallback" viewBox="0 0 720 700" fill="none">
+    {faces.map(face => <path d={face.path} fill={face.fill} stroke={face.fill} stroke-width=".55" />)}
+  </svg>
+  <canvas class="sculpture-canvas" width="720" height="700"></canvas>
+</div>

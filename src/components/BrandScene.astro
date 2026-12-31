@@ -1,0 +1,32 @@
+---
+import Sculpture from './Sculpture.astro';
+const { brand, arabic = false } = Astro.props;
+const copy = (en, ar) => arabic ? ar : en;
+---
+<div class={`brand-scene ${brand}-scene`} data-lighting aria-hidden="true">
+  {brand === 'wfrlee' && <>
+    <div class="scene-coordinate">WF / 01 — {copy('SPACE TO UNWIND', 'مساحة للراحة')}</div>
+    <div class="architecture" data-parallax>
+      {[0, 1, 2, 3, 4].map(n => <div class="arch-plane" style={`--layer:${n}`}><span></span></div>)}
+      <div class="arch-horizon"></div><div class="arch-sun"></div><div class="arch-floor"></div>
+    </div>
+    <div class="stay-note"><span class="fine-label">{copy('YOUR TIME. YOUR STAY.', 'وقتك. إقامتك.')}</span><span class="stay-hours">03 <i>—</i> 24<span>h</span></span><div class="time-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="fine-label">{copy('A different kind of check-in.', 'تجربة مختلفة لتسجيل الوصول.')}</span></div>
+    <div class="scene-bottom"><span>WF<span class="small-star">✳</span></span><span>{copy('STAY A LITTLE. LIVE MORE.', 'إقامة أقصر. حياة أوسع.')}</span></div>
+  </>}
+  {brand === 'oneegate' && <>
+    <div class="scene-coordinate">1E / {copy('UNIFIED ACCESS LAYER', 'طبقة وصول موحدة')}</div>
+    <div class="gateway-space" data-parallax>
+      {[0, 1, 2, 3, 4, 5].map(n => <div class="gate-frame" style={`--layer:${n}`}><i></i></div>)}
+      <div class="gate-core"><span>1</span><span>E</span></div>
+      <svg class="gate-paths" viewBox="0 0 600 540"><path d="M0 140H100L195 235H300M600 100H510L390 220H300M0 430H130L240 320H300M600 420H480L380 320H300"/><circle cx="100" cy="140" r="4"/><circle cx="510" cy="100" r="4"/><circle cx="130" cy="430" r="4"/><circle cx="480" cy="420" r="4"/></svg>
+    </div>
+    <div class="access-label access-label-one"><i></i>{copy('IDENTITY', 'الهوية')}</div><div class="access-label access-label-two"><i></i>{copy('INFRASTRUCTURE', 'البنية التحتية')}</div>
+    <div class="scene-bottom"><span>01 / 01</span><span>{copy('ONE GATEWAY. EVERY CONNECTION.', 'بوابة واحدة. لكل اتصال.')}</span></div>
+  </>}
+  {brand === 'sab3h' && <>
+    <div class="scene-coordinate">S / 07:00 — {copy('A BETTER MORNING', 'صباح أفضل')}</div>
+    <div class="coffee-orbit" data-parallax><div class="coffee-saucer"></div><div class="ceramic-cup"><div class="coffee-surface"></div><span>s.</span><div class="cup-handle"></div></div><Sculpture variant="coffee" class="coffee-ribbon" /></div>
+    <div class="coffee-stamp"><span>{copy('LESS WAITING', 'انتظار أقل')}</span><span class="stamp-star">✳</span><span>{copy('MORE LIVING', 'حياة أكثر')}</span></div>
+    <div class="scene-bottom"><span>sab3h<span class="small-star">.</span></span><span>{copy('YOUR RITUAL. REIMAGINED.', 'طقوسك اليومية. برؤية جديدة.')}</span></div>
+  </>}
+</div>
